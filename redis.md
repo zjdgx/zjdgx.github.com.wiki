@@ -1,8 +1,8 @@
 ##(2016/02/04)Redis在Windows下的使用
 ###Redis重要文件
 1. redis-server.exe: 服务程序;
-2. redis-check-dump.exe: 本地数据库检查
-3. redis-check-aof.exe: 更新日志检查
+2. redis-check-dump.exe: 本地数据库检查;
+3. redis-check-aof.exe: 更新日志检查;
 4. redis-benchmark.exe: 性能测试，用以模拟同时由N个客户端发送M个 SETs/GETs 查询 (类似于 Apache 的ab 工具).
 
 ###命令行中使用redis
