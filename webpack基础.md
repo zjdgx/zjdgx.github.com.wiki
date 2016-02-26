@@ -63,3 +63,55 @@ module.exports = {
 };
 ```
 
+##5. Feature flags
+
+使用插件
+
+```
+if (__DEV__) {
+  console.warn('Extra logging');
+}
+// ...
+if (__PRERELEASE__) {
+  showSecretFeature();
+}
+```
+
+给webpack定义插件
+
+```
+// webpack.config.js
+
+// definePlugin takes raw strings and inserts them, so you can put strings of JS if you want.
+var definePlugin = new webpack.DefinePlugin({
+  __DEV__: JSON.stringify(JSON.parse(process.env.BUILD_DEV || 'true')),
+  __PRERELEASE__: JSON.stringify(JSON.parse(process.env.BUILD_PRERELEASE || 'false'))
+});
+
+module.exports = {
+  entry: './main.js',
+  output: {
+    filename: 'bundle.js'       
+  },
+  plugins: [definePlugin]
+};
+```
+
+##7. Multiple entrypoints
+
+```
+// webpack.config.js
+module.exports = {
+  entry: {
+    Profile: './profile.js',
+    Feed: './feed.js'
+  },
+  output: {
+    path: 'build',
+    filename: '[name].js' // Template based on keys in entry above
+  }
+};
+```
+
+##8. Optimizing common code
+
