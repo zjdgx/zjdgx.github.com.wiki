@@ -115,3 +115,51 @@ module.exports = {
 
 ##8. Optimizing common code
 
+```
+// webpack.config.js
+
+var webpack = require('webpack');
+
+var commonsPlugin =
+  new webpack.optimize.CommonsChunkPlugin('common.js');
+
+module.exports = {
+  entry: {
+    Profile: './profile.js',
+    Feed: './feed.js'
+  },
+  output: {
+    path: 'build',
+    filename: '[name].js' // Template based on keys in entry above
+  },
+  plugins: [commonsPlugin]
+};
+```
+
+##9. Async loading
+
+webpack默认文件地址为根目录，设置根目录：`publicPath`
+
+```
+// webpack.config.js
+output: {
+    path: "/home/proj/public/assets", //path to where webpack will build your stuff
+    publicPath: "/assets/" //path that will be considered when requiring your files
+}
+```
+
+```
+if (window.location.pathname === '/feed') {
+  showLoadingState();
+  require.ensure([], function() { // this syntax is weird but it works
+    hideLoadingState();
+    require('./feed').show(); // when this function is called, the module is guaranteed to be synchronously available.
+  });
+} else if (window.location.pathname === '/profile') {
+  showLoadingState();
+  require.ensure([], function() {
+    hideLoadingState();
+    require('./profile').show();
+  });
+}
+```
