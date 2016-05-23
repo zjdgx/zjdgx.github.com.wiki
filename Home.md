@@ -1,1 +1,1 @@
-Welcome to the zjdgx.github.com wiki!
+zjdgx home page
