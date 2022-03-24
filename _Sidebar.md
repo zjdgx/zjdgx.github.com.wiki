@@ -1,5 +1,0 @@
-# ZJDGX
-
-## Life
-
-## Entertainment
